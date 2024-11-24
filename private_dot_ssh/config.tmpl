@@ -6,6 +6,8 @@ Host github.com
     UseKeyChain yes
 {{- end }}
     IdentityFile ~/.ssh/github
+    StrictHostKeyChecking yes
+    CheckHostIP no
 
 {{- if hasSuffix $w.domain .chezmoi.fullHostname }}
 

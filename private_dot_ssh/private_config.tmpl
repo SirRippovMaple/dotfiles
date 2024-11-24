@@ -1,7 +1,7 @@
 {{- $w := include ".secrets/work.yaml.age" | decrypt | fromYaml -}}
 # {{ .email }}
 {{- if hasSuffix $w.domain .email }}
-Host me.github.com
+Host github.com-SirRippovMaple
     HostName github.com
     User git
     AddKeysToAgent yes
@@ -9,6 +9,7 @@ Host me.github.com
     UseKeyChain yes
 {{- end }}
     IdentityFile ~/.ssh/github
+    IdentitiesOnly yes
     StrictHostKeyChecking yes
     CheckHostIP no
 {{- else }}

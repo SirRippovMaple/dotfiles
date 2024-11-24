@@ -2,7 +2,7 @@
 [user]
     email = {{ .email }}
     name = Trevor Green
-{{- if hasSuffix $w.domain .chezmoi.fqdnHostname }}
+{{- if hasSuffix $w.domain .email }}
     signingkey = 3B2B4F3EEFF77D3B
 {{- end}}
 [core]
@@ -38,7 +38,7 @@
         done; \
         git pull -r && git checkout -b $1 && git push -u origin $1; \
         }; f"
-{{- if hasSuffix $w.domain .chezmoi.fqdnHostname }}
+{{- if hasSuffix $w.domain .email }}
 [gpg]
     program = /usr/local/bin/gpg
 [commit]

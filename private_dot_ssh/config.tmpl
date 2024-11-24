@@ -1,5 +1,5 @@
 {{- $w := include ".secrets/work.yaml.age" | decrypt | fromYaml -}}
-# {{ .chezmoi.fqdnHostname }}
+# {{ .email }}
 Host github.com
     AddKeysToAgent yes
 {{- if eq .chezmoi.os "darwin" }}
@@ -9,7 +9,7 @@ Host github.com
     StrictHostKeyChecking yes
     CheckHostIP no
 
-{{- if hasSuffix $w.domain .chezmoi.fqdnHostname }}
+{{- if hasSuffix $w.domain .email }}
 
 {{ (bitwarden "item" "ssh_config_moveit").notes }}
 

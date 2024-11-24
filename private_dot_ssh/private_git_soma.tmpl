@@ -1,2 +1,2 @@
 {{- $w := include ".secrets/work.yaml.age" | decrypt | fromYaml -}}
-{{- if hasSuffix $w.domain .chezmoi.fqdnHostname }}{{ (bitwarden "item" "private_key_git_soma").notes }}{{- end }}
+{{- if hasSuffix $w.domain .email }}{{ (bitwarden "item" "private_key_git_soma").notes }}{{- end }}

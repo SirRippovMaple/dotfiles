@@ -1,4 +1,4 @@
 {{- $w := include ".secrets/work.yaml.age" | decrypt | fromYaml -}}
-{{- if hasSuffix $w.domain .chezmoi.fullHostname }}
+{{- if hasSuffix $w.domain .chezmoi.fqdnHostname }}
 {{ (bitwarden "item" "private_key_bastion").notes }}
 {{- end }}

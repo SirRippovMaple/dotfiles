@@ -1,0 +1,18 @@
+{{- $w := include ".secrets/work.yaml.age" | decrypt | fromYaml -}}
+﻿<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
+{{- if hasSuffix $w.domain .chezmoi.fullHostname }}
+    <add key="Artifactory" value="https://artifactory-dev.brighter.io/api/nuget/nuget-repo" protocolVersion="2" />
+{{- end }}
+  </packageSources>
+  <packageSourceCredentials>
+{{- if hasSuffix $w.domain .chezmoi.fullHostname }}
+      <Artifactory>
+          <add key="Username" value="{{ (bitwarden "item" "artifactory-dev.brighter.io").login.username }}" />
+          <add key="Password" value="{{ (bitwarden "item" "artifactory-dev.brighter.io").login.password }}" />
+      </Artifactory>
+{{- end }}
+  </packageSourceCredentials>
+</configuration>

@@ -1,4 +1,5 @@
 {{- $w := include ".secrets/work.yaml.age" | decrypt | fromYaml -}}
+# {{ .chezmoi.fullHostname }}
 Host github.com
     AddKeysToAgent yes
     UseKeyChain yes
@@ -6,7 +7,7 @@ Host github.com
 
 {{ (bitwarden "item" "ssh_config_drangrybot_1").notes }}
 
-{{- if hasSuffix $w.domain .chezmoi.hostname }}
+{{- if hasSuffix $w.domain .chezmoi.fullHostname }}
 
 {{ (bitwarden "item" "ssh_config_moveit").notes }}
 

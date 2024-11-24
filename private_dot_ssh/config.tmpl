@@ -5,8 +5,6 @@ Host github.com
     UseKeyChain yes
     IdentityFile ~/.ssh/github
 
-{{ (bitwarden "item" "ssh_config_drangrybot_1").notes }}
-
 {{- if hasSuffix $w.domain .chezmoi.fullHostname }}
 
 {{ (bitwarden "item" "ssh_config_moveit").notes }}

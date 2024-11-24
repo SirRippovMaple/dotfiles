@@ -1,4 +1,3 @@
-{{- $w := include ".secrets/work.yaml.age" | decrypt | fromYaml -}}
 # === EDIT FILE LOCATIONS BELOW ===
 
 # Your todo.txt directory (this should be an absolute path)
@@ -6,7 +5,7 @@
 export TODO_DIR=$(dirname "$0")
 
 # Your todo/done/report.txt locations
-{{- if hasSuffix $w.domain .email }}
+{{- if eq .work "true" }}
 export TODO_FILE="$TODO_DIR/work.txt"
 export DONE_FILE="$TODO_DIR/work-done.txt"
 {{- else }}

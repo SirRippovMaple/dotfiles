@@ -1,3 +1,4 @@
+{{- $w := include ".secrets/work.yaml.age" | decrypt | fromYaml -}}
 [user]
     email = {{ .email }}
     name = {{ .name }}
@@ -64,3 +65,5 @@
 	fetchalways = false
 	update = true
 	initializenew = true
+[url "git@{{ $w.git_host }}:"]
+	insteadOf = https://{{ $w.git_host }}/

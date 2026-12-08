@@ -6,6 +6,7 @@ usage() {
   cat <<EOF
 Usage: $(basename "${BASH_SOURCE[0]}") [-h] [-v]
 🧹 Delete local branches that have been deleted from origin (marked as [gone]).
+   Also removes branch descriptions from the local git config for branches that no longer exist.
 
 Available options:
 -h, --help      Print this help and exit
@@ -47,4 +48,21 @@ if [ -n "$gone_branches" ]; then
     echo "$gone_branches" | xargs git branch -D
 else
     msg "${YELLOW}✨ No gone branches found - workspace is clean${NOFORMAT}"
-fi 
+fi
+
+# Remove descriptions for any local branch that no longer exists
+msg "${BLUE}🔍 Checking for orphaned branch descriptions...${NOFORMAT}"
+orphaned=0
+while IFS= read -r key; do
+    branch="${key#branch.}"
+    branch="${branch%.description}"
+    if ! git show-ref --verify --quiet "refs/heads/$branch"; then
+        msg "${GREEN}🗑️  Removing description for missing branch '$branch'${NOFORMAT}"
+        git config --local --unset "$key"
+        orphaned=$((orphaned + 1))
+    fi
+done < <(git config --local --name-only --get-regexp '^branch\..*\.description$' || true)
+
+if [ "$orphaned" -eq 0 ]; then
+    msg "${YELLOW}✨ No orphaned branch descriptions found${NOFORMAT}"
+fi

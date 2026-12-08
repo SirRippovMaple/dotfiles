@@ -2,3 +2,7 @@
 .envrc
 .cursorrules
 .claude
+.worktrees
+.worktree-links
+
+**/.claude/settings.local.json

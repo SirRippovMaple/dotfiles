@@ -24,7 +24,7 @@ outer.top =        10
 outer.right =      10
 
 [mode.main.binding]
-cmd-shift-enter = 'exec-and-forget (alacritty msg create-window || open -a Alacritty)'
+cmd-shift-enter = '''exec-and-forget pgrep -xq ghostty && osascript -e 'tell application "Ghostty" to new window' -e 'tell application "Ghostty" to activate' || open -a Ghostty'''
 alt-h = 'focus left'
 alt-j = 'focus down'
 alt-k = 'focus up'
